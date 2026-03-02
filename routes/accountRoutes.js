@@ -1,0 +1,8 @@
+const express = require('express');
+const router = express.Router();
+const { getAccounts, createAccount, updateAccount, deleteAccount } = require('../controllers/accountController');
+const { protect } = require('../middleware/auth');
+router.use(protect);
+router.get('/', getAccounts).post('/', createAccount);
+router.put('/:id', updateAccount).delete('/:id', deleteAccount);
+module.exports = router;
